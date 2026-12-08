@@ -47,7 +47,7 @@ SMTP_URL=smtps://user:pass@smtp.example.com:465
 
 ## Prebuilt image (no build)
 
-Every push to `main` publishes `ghcr.io/hieunc229/mailflare` for `linux/amd64` and `linux/arm64`. You need only `docker-compose.image.yml` and `.env.docker`:
+Every push to `main` publishes `ghcr.io/nguyenlanh282/mailflare-lanhguru` for `linux/amd64` and `linux/arm64`. You need only `docker-compose.image.yml` and `.env.docker`:
 
 ```bash
 docker compose -f docker-compose.image.yml up -d

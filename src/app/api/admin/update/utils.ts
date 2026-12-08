@@ -236,8 +236,13 @@ export async function getUpdateStatus(
   };
 }
 
+export const UPSTREAM_UPDATES_DISABLED = true;
+export const UPSTREAM_UPDATES_DISABLED_MESSAGE = "Updates from upstream are disabled in this personal build.";
+
 /** `target` is the release tag or commit the update was offered for; the workflow installs exactly that. */
 export async function dispatchUpdateWorkflow(target?: string) {
+  // Personal build: never replace this code with the upstream source.
+  if (UPSTREAM_UPDATES_DISABLED) throw new Error(UPSTREAM_UPDATES_DISABLED_MESSAGE);
   const env = getEnv();
 
   const config = getDispatchConfig(env);

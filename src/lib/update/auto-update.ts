@@ -4,7 +4,7 @@ import { appSettings } from "@/db/schema";
 import { applyPendingMigrations, getMigrationStatus } from "@/lib/migrations/service";
 import { isNodeRuntime } from "@/lib/runtime";
 import type { UpdateChannel } from "@/app/api/admin/update/types";
-import { dispatchUpdateWorkflow, getUpdateStatus } from "@/app/api/admin/update/utils";
+import { UPSTREAM_UPDATES_DISABLED, dispatchUpdateWorkflow, getUpdateStatus } from "@/app/api/admin/update/utils";
 
 const SETTINGS_ID = "default";
 
@@ -51,6 +51,9 @@ export async function runAutoUpdate(env: CloudflareEnv) {
 			return;
 		}
 	}
+
+	// Personal build: apply bundled migrations only; never dispatch the upstream update workflow.
+	if (UPSTREAM_UPDATES_DISABLED) return;
 
 	try {
 		const status = await getUpdateStatus(env, settings.channel);

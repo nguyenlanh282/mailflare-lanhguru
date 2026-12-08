@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authorizeAdminRequest, dispatchUpdateWorkflow, getUpdateStatus } from "./utils";
+import { UPSTREAM_UPDATES_DISABLED, UPSTREAM_UPDATES_DISABLED_MESSAGE, authorizeAdminRequest, dispatchUpdateWorkflow, getUpdateStatus } from "./utils";
 import { isNodeRuntime } from "@/lib/runtime";
 import { getAutoUpdateSettings } from "@/lib/update/auto-update";
 import { hasValidSessionMutationOrigin } from "@/lib/auth/origin";
@@ -8,6 +8,7 @@ export async function POST(request: Request) {
 	const authorization = await authorizeAdminRequest(request);
 	if ("error" in authorization) return authorization.error;
 	if (!hasValidSessionMutationOrigin(request)) return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
+	if (UPSTREAM_UPDATES_DISABLED) return NextResponse.json({ error: UPSTREAM_UPDATES_DISABLED_MESSAGE }, { status: 403 });
 	if (isNodeRuntime(authorization.env)) {
 		return NextResponse.json({ error: "Self-hosted installs update by pulling the new container image and restarting." }, { status: 400 });
 	}

@@ -211,9 +211,9 @@ Mailbox content authorization goes through `src/lib/mailboxes/access.ts` (`getMa
 
 This personal build has no paid tiers: `getLicenseEntitlements` / `getLicenseStatus` (`src/lib/licenses/service.ts`) always return every feature unlocked (Team, no seat limit) without a license key or any call to Paymug. The license page, `/api/licenses/*` and the upgrade prompts were removed. The `license_settings` table stays in the schema so migrations do not change.
 
-### Self-update
+### Self-update is disabled
 
-The admin overview dispatches `deploy-update.yml` (constant in `src/app/api/admin/update/utils.ts`) in the installation repo, which merges the upstream default branch and pushes it. It does not migrate, build, or deploy; the connected Cloudflare Git integration deploys the push. The admin update card separately reports and applies pending D1 migrations through the Worker binding.
+This personal build never pulls the upstream source: `UPSTREAM_UPDATES_DISABLED` (`src/app/api/admin/update/utils.ts`) makes `dispatchUpdateWorkflow` throw, `POST /api/admin/update` answer 403 and the auto-update cron skip the dispatch, and `.github/workflows/deploy-update.yml` was removed. The admin update card only reports and applies pending D1 migrations. Upstream changes are merged by hand.
 
 ## Conventions
 
