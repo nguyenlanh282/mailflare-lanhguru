@@ -10,7 +10,7 @@ Run Mailflare as one container on your own server instead of Cloudflare Workers.
 ## Quick start
 
 ```bash
-git clone https://github.com/hieunc229/mailflare && cd mailflare
+git clone https://github.com/nguyenlanh282/mailflare-lanhguru && cd mailflare-lanhguru
 cp .env.docker.example .env.docker
 ```
 
